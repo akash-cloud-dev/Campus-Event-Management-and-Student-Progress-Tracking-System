@@ -3,80 +3,91 @@
 ## Project
 **Campus Event Management and Student Progress Tracking System**
 
-## Purpose
-This is a living implementation log. Add dated screenshots and update the relevant steps whenever the Salesforce configuration changes. Screenshots should avoid showing passwords, access tokens, or unnecessary personal information.
+## Purpose and status
+This document records the implementation and is intended to be updated as the Salesforce org changes. The repository contains Salesforce DX source retrieved from a development org, including the custom data model, flows, Apex, and an LWC. It does not fully package the Experience Builder site configuration, external-user access setup, or sample data. Verify those in the target org before a deployment or demo.
 
-## Platform and source
-- Salesforce Developer Edition org with Salesforce DX project source.
-- Experience Cloud site label: **VBIT Events**; site URL path seen during setup: `/vbitevents/`.
-- Local source includes `force-app/main/default` metadata, Salesforce DX configuration, scripts, and package files.
-- Do not commit `.sf` or `.sfdx` authentication/cache folders.
+Capture dated screenshots as the project evolves. Use synthetic data and crop browser account details, student emails, roll numbers, and other personal information.
 
-## Architecture and main records
-- **College** — parent record for clubs.
-- **Club** — master-detail child of College.
-- **College Event** (`College_Event__c`) — master-detail child of Club; includes event dates, venue, status, event results, progress metrics, and event file related list.
-- **Student** (`Student__c`) — roster entries include college email and student roll number.
-- **Registrations** (`Registrations__c`) — links a student/email to an event and tracks registration status.
-- **College Event Activities** — child activity records with activity name, status, description, start, and end times.
+## Platform
+- Salesforce Developer Edition and Salesforce DX source format.
+- Experience Cloud site label observed during implementation: **VBIT Events**; URL path: `/vbitevents/`.
+- Salesforce API version in the project metadata: **68.0**.
+- Authenticate to your own development org before deploying. Never commit `.sf`, `.sfdx`, credentials, or local secrets.
 
-> Confirm API names against Object Manager before using this document as a deployment specification. The field names below reflect code and screens seen during project work.
+## Data model
 
-## Experience Cloud pages and flows
+| Object | Purpose / key relationships |
+| --- | --- |
+| `College__c` | Parent record for clubs. |
+| `Club__c` | Club record associated with a college. |
+| `Club_Member__c` | Club membership and role details. |
+| `College_Event__c` | Event dates, venue, status, capacity, results, progress metrics, and club relationship. |
+| `Student__c` | Student roster used to verify college email and roll number. |
+| `Registrations__c` | Student/event registration and registration status. |
+| `College_Event_Activity__c` | Child activity records with status, description, and start/end times. |
 
-### Site access and registration
-- Login and self-registration are configured in Experience Workspaces Administration → Login & Registration.
-- Self-registration uses the VBIT student user profile and the VBIT Students account configured in the org.
-- The signup page creates a site user. Roster verification is a separate step used by event flows.
+Confirm field-level requirements and relationships in the target org before using this document as a deployment specification.
 
-### Student Event Registration flow
-- Screen flow embedded on the Home page.
-- Collects student/event registration details, checks student roster or account details, lists public/available events, checks for an existing non-cancelled registration, and creates registration data or presents an appropriate outcome.
-- Verify the flow is active and allowed for the student profile after edits.
+## Application architecture
 
-### Event Progress Activities flow
-- Screen flow embedded on the Event Progress page.
-- Finds the current student's roster record using the signed-in user's email and roll number.
-- Lets the student choose an event, retrieves registrations and event activities, and shows event progress and activity rows.
-- For completed events, the event results text/rich text can display winners and photos.
-- Progress is intended to be scoped to the selected event and the signed-in student's registration.
+### Experience Cloud
+Students use the site to sign up or sign in, discover events, register, and review event progress. The Home page and Event Progress page use separate screen flows. Site login, self-registration, page assignments, navigation, publication, and user profiles are configured in Experience Workspaces / Experience Builder and are not fully represented by the source currently in this repository.
 
-### Cancellation flow
-- A separate flow is used for students to find and cancel a registration or waitlist entry. Confirm its active version and page placement in Experience Builder.
+### Screen flows included in source
+- `Student_Event_Registration` — student/event registration and duplicate checks.
+- `Event_Progress_Activities` — roster verification, event selection, registration lookup, event activities, and progress display.
+- `Cancel_My_Registration` — registration cancellation.
+- `Waitlist_Seat_Offer`, `Waitlist_Offer_Response`, `Waitlist_Offer_Declined`, and `Waitlist_Offer_Expiry` — waitlist offer lifecycle.
+- `Close_Registration_at_Deadline` — registration deadline handling.
+- `Update_Event_Seat_Availability` — seat availability updates.
 
-## Apex and Lightning Web Components
-- `EventProgressController` supplies progress data to `eventProgressCard`.
-- The controller queries `Registrations__c` records with `Registration_Status__c = 'Registered'` and a linked `Event__c`, then returns event name, progress percent, activity counts, event times, and event results.
-- `eventProgressCard` displays the event summary/progress and can be configured as a Flow screen component with a selected `eventId` input.
-- Keep the Flow output and the page-level component separately configured: a component added at page level may display on multiple pages or without the flow-selected event context.
+Check each flow's active version and profile access in the target org. The retrieved metadata may reference org-specific fields, formulas, and configuration.
 
-## Event results and file visibility
-1. Organizers edit the College Event record and add winners/results in `Event_Results__c` (Rich Text Area).
-2. Images can be inserted using the rich-text editor image button.
-3. Images must be linked to the College Event record and have Customer Access enabled with Viewer access for customers.
-4. In the configured org, College Event and Club were Controlled by Parent; College had External Access set to Private. College access was changed to Public Read Only so signed-in external site users could access the parent chain and the event image.
-5. This setting exposes College records and inherited Club/Event records to external users. Keep it only if those records are intended to be visible to all signed-in site users.
+### Progress component
+- `EventProgressController` queries registered events for the signed-in user's email and returns event progress and activity counts.
+- `eventProgressCard` renders the progress summary and can be configured with a selected event ID when used as a flow screen component.
+- Keep the page-level component separate from the flow screen component. A page-level instance does not automatically receive the selected event from a screen flow.
 
-## Manual verification checklist
-- [ ] Open the published site in a private/incognito window and confirm login is required.
-- [ ] Register a test student and confirm the user is created with the intended profile.
-- [ ] Sign in as the test student and submit an event registration.
-- [ ] Confirm a Registrations record is created and linked to the intended event/student.
-- [ ] Attempt a duplicate active registration and confirm the flow displays the duplicate outcome.
-- [ ] Open Event Progress, select the event, and confirm only that event's progress and activities appear.
-- [ ] Update an activity in Salesforce and confirm its status/count in the site.
-- [ ] Mark/choose a completed event with results; confirm winners and the attached image display to a site student.
-- [ ] Test cancellation and verify the registration status changes as expected.
-- [ ] Check guest/student permissions and file visibility after any sharing or profile change.
+### Event results and photos
+Organizers maintain winners/results on the College Event record in the rich-text `Event_Results__c` field. Images added to Salesforce Files must be linked to the event and have suitable customer access to display for site users. Verify access using a signed-in student account, not only as an administrator.
+
+## Sharing and access notes
+Observed in the provided Salesforce setup screenshots:
+- College Event and Club organization-wide defaults were **Controlled by Parent**.
+- College organization-wide defaults showed **Internal: Public Read/Write** and **External: Private**, with hierarchy access enabled.
+- File sharing showed Customer Access enabled with Viewer access for the College Event record.
+
+These are org-specific settings, not security recommendations. Verify actual profile/permission-set access and test as an external student user. Do not broaden external access simply to make an image visible; grant the minimum access required.
+
+## Local source contents
+- `classes/` — Apex progress controller and test class.
+- `flows/` — the student-facing and event lifecycle flows listed above.
+- `lwc/eventProgressCard/` — progress-card component and Jest test.
+- `objects/` — object definitions, custom fields, and list views for the project data model.
+- `scripts/` — example Apex and SOQL files.
+
+The source was retrieved from a development org. Experience Builder configuration, profiles/permission sets, community publication settings, and records may still need separate setup or retrieval.
+
+## Verification checklist
+- [ ] Confirm the intended Experience Cloud site is published and its Home and Event Progress pages are assigned correctly.
+- [ ] Confirm self-registration creates the intended external user and that a test student can sign in.
+- [ ] Verify a student roster entry using synthetic email and roll-number values.
+- [ ] Submit an event registration; confirm the record is created and linked to the intended event.
+- [ ] Try a duplicate active registration and confirm the expected duplicate message.
+- [ ] Select a registered event on Event Progress; confirm the activity list and progress summary match Salesforce data.
+- [ ] Test cancellation and waitlist outcomes.
+- [ ] Confirm event results and a linked image display to a signed-in student when the event is completed.
+- [ ] Review external-user permissions and file visibility after any access changes.
+- [ ] Run the Apex and LWC tests in the development org before presenting or deploying.
 
 ## Known follow-up
-A prior site screenshot showed a separate page-level **My Event Progress** component error: `Variable does not exist: tmpVar1`. Confirm that this is resolved or remove the stale page-level component if the flow-based Event Progress page is the intended experience. Recheck the current org before submission.
+A prior site screenshot showed a page-level **My Event Progress** component error: `Variable does not exist: tmpVar1`. Confirm it is resolved or remove the stale page-level component if the flow-based Event Progress page is the intended experience.
 
 ## Screenshot log
-Add dated screenshots here (crop out browser account details when practical):
-- Site Home / registration form: pending
-- Student Event Registration success and Salesforce registration record: pending
-- Event Progress selected event, chart, and activities: pending
-- Completed event winners and photo: pending
-- Experience Builder page placement: pending
-- Relevant setup/access configuration: pending
+Add dated, privacy-safe screenshots here:
+- [ ] Home / registration form
+- [ ] Registration confirmation and Salesforce registration record using sample data
+- [ ] Event Progress with selected event, chart, and activities
+- [ ] Completed-event results and photo
+- [ ] Experience Builder page placement
+- [ ] Relevant sharing and access settings
