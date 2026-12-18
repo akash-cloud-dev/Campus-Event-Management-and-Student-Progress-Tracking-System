@@ -87,8 +87,7 @@ The earlier tmpVar1 error in the page-level My Event Progress component was reso
 Screenshots
 Dated, privacy-safe screenshots are included in Project Implementation Documentation.md. They show the student registration experience, event progress, completed-event results and photos, Experience Builder page placement, and relevant sharing settings. Student email addresses, roll numbers, and browser account details are hidden.
 
-docs/screenshots/Screenshot 2026-12-18 111318.png
-
+![Screenshot](docs/screenshots/Screenshot2026-12-18111318.png)
 - [ ] Registration confirmation and Salesforce registration record using sample data
 - [ ] Event Progress with selected event, chart, and activities
 - [ ] Completed-event results and photo
