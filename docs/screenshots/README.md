@@ -1,0 +1,1 @@
+Project screenshots are stored in this folder. They document the student registration and progress experience, event results and photos, Experience Builder configuration, Salesforce sharing settings, and test results.
