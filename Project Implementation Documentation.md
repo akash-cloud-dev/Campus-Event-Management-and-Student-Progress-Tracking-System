@@ -88,11 +88,18 @@ Screenshots
 Dated, privacy-safe screenshots are included in Project Implementation Documentation.md. They show the student registration experience, event progress, completed-event results and photos, Experience Builder page placement, and relevant sharing settings. Student email addresses, roll numbers, and browser account details are hidden.
 
 <img width="959" height="574" alt="Screenshot 2026-12-18 111318" src="https://github.com/user-attachments/assets/16b1bc8d-4e0e-4b9a-b072-e72ab8ed2c79" />
-
-- [ ] Registration confirmation and Salesforce registration record using sample data
-- [ ] Event Progress with selected event, chart, and activities
-- [ ] Completed-event results and photo
-- [ ] Experience Builder page placement
-- [ ] Relevant sharing and access settings
+Registration confirmation and Salesforce registration record using sample data
+<img width="960" height="600" alt="Screenshot 2026-12-18 111445" src="https://github.com/user-attachments/assets/f9be13ce-4c08-4a0f-9240-bed1ed365b0b" />
+<img width="959" height="536" alt="Screenshot 2026-12-13 222120" src="https://github.com/user-attachments/assets/5454ef79-3140-4f1f-b8a6-d3224991c747" />
+Event Progress with selected event, chart, and activities
+<img width="960" height="600" alt="Screenshot 2026-12-18 111712" src="https://github.com/user-attachments/assets/eef762fc-04a9-49db-8031-0562d482240d" />
+Completed-event results and photo
+<img width="960" height="600" alt="Screenshot 2026-12-13 220226" src="https://github.com/user-attachments/assets/88159069-bd17-44c7-98a8-a4162afe23c6" />
+<img width="960" height="600" alt="Screenshot 2026-12-13 220237" src="https://github.com/user-attachments/assets/4cb6ed4f-cb83-4fcf-8d9d-62601a15711a" />
+<img width="960" height="600" alt="image" src="https://github.com/user-attachments/assets/656956bb-6f1f-4dfe-84b5-fe0cc1b54933" />
+Experience Builder page placement
+<img width="960" height="600" alt="Screenshot 2026-12-18 111840" src="https://github.com/user-attachments/assets/a716dcdf-5ec9-43f7-9ab1-acd174197bd6" />
+Relevant sharing and access settings
+<img width="763" height="124" alt="Screenshot 2026-12-13 214828" src="https://github.com/user-attachments/assets/7bf2002d-8d1c-44f4-a91e-25d97fe5cc25" />
       
 Flow element descriptions and canvas screenshots are documented in the implementation steps of Project Implementation Documentation.md.
