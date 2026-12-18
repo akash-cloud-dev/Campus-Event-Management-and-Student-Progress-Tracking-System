@@ -54,7 +54,7 @@ Organizers maintain winners/results on the College Event record in the rich-text
 ## Sharing and access notes
 Observed in the provided Salesforce setup screenshots:
 - College Event and Club organization-wide defaults were **Controlled by Parent**.
-- College organization-wide defaults showed **Internal: Public Read/Write** and **External: Private**, with hierarchy access enabled.
+- College organization-wide defaults showed **Internal: Public Read/Write** and **External: public Read only**, with hierarchy access enabled.
 - File sharing showed Customer Access enabled with Viewer access for the College Event record.
 
 These are org-specific settings, not security recommendations. Verify actual profile/permission-set access and test as an external student user. Do not broaden external access simply to make an image visible; grant the minimum access required.
@@ -81,13 +81,15 @@ The source was retrieved from a development org. Experience Builder configuratio
 - [ ] Run the Apex and LWC tests in the development org before presenting or deploying.
 
 ## Known follow-up
-A prior site screenshot showed a page-level **My Event Progress** component error: `Variable does not exist: tmpVar1`. Confirm it is resolved or remove the stale page-level component if the flow-based Event Progress page is the intended experience.
+The earlier tmpVar1 error in the page-level My Event Progress component was resolved. The student Event Progress experience uses the Event Progress screen flow and the event progress component as configured in the site.
 
 ## Screenshot log
-Add dated, privacy-safe screenshots here:
+Screenshots
+Dated, privacy-safe screenshots are included in Project Implementation Documentation.md. They show the student registration experience, event progress, completed-event results and photos, Experience Builder page placement, and relevant sharing settings. Student email addresses, roll numbers, and browser account details are hidden.
 - [ ] Home / registration form
 - [ ] Registration confirmation and Salesforce registration record using sample data
 - [ ] Event Progress with selected event, chart, and activities
 - [ ] Completed-event results and photo
 - [ ] Experience Builder page placement
 - [ ] Relevant sharing and access settings
+Flow element descriptions and canvas screenshots are documented in the implementation steps of Project Implementation Documentation.md.
