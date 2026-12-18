@@ -92,4 +92,5 @@ Dated, privacy-safe screenshots are included in Project Implementation Documenta
 - [ ] Completed-event results and photo
 - [ ] Experience Builder page placement
 - [ ] Relevant sharing and access settings
+      
 Flow element descriptions and canvas screenshots are documented in the implementation steps of Project Implementation Documentation.md.
