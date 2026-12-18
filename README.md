@@ -9,7 +9,7 @@ A Salesforce Experience Cloud application for campus event discovery, student re
 - **Repository:** [Campus Event Management and Student Progress Tracking System](https://github.com/akash-cloud-dev/Campus-Event-Management-and-Student-Progress-Tracking-System)
 - **Project documentation:** [Problem Statement](Problem%20Statement.md) · [Implementation Documentation](Project%20Implementation%20Documentation.md)
 
-Features
+## Features
 - Student self-registration and sign-in through the Experience Cloud site.
 - Student verification using college email and roll number.
 - Event discovery and registration, including duplicate-registration checks.
@@ -19,7 +19,7 @@ Features
 - Event capacity and registration deadline automation.
 - Scheduled event reminder emails for students eligible by academic year.
   
-Architecture
+## Architecture
 Area	Salesforce components
 Data	College__c, Club__c, Club_Member__c, College_Event__c, Student__c, Registrations__c, College_Event_Activity__c
 Student experience	Experience Cloud pages; Student_Event_Registration, Event_Progress_Activities, and Cancel_My_Registration screen flows; eventProgressCard LWC
@@ -28,7 +28,7 @@ Registration and waitlist	RegistrationCancellationTrigger, WaitlistPromotionServ
 Event reminders	EventMarketingEmailScheduler selects eligible events; EventMarketingEmailBatch processes students by academic year
 Other automation	Close_Registration_at_Deadline and Update_Event_Seat_Availability flows
 
-Repository layout
+## Repository layout
 force-app/main/default/
   classes/       Apex classes and test classes
   flows/         Student, registration, waitlist, deadline, and seat-availability flows
