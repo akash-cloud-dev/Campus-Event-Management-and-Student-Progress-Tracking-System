@@ -9,37 +9,36 @@ A Salesforce Experience Cloud application for campus event discovery, student re
 - **Repository:** [Campus Event Management and Student Progress Tracking System](https://github.com/akash-cloud-dev/Campus-Event-Management-and-Student-Progress-Tracking-System)
 - **Project documentation:** [Problem Statement](Problem%20Statement.md) · [Implementation Documentation](Project%20Implementation%20Documentation.md)
 
-## Features
-
-- Student self-registration and sign-in through an Experience Cloud site.
-- Event registration with checks for student identity and duplicate registrations.
-- Registration cancellation and waitlist handling.
-- Event activity lists, status summaries, and student progress through a screen flow and Lightning Web Component backed by Apex.
-- Organizer-managed event results, winners, and event images.
+Features
+- Student self-registration and sign-in through the Experience Cloud site.
+- Student verification using college email and roll number.
+- Event discovery and registration, including duplicate-registration checks.
+- Registration cancellation and waitlist offer handling.
+- Event activities, status summaries, and student progress through screen flows and the eventProgressCard Lightning Web Component backed by Apex.
+- Event results, winners, and photos managed by organizers.
 - Event capacity and registration deadline automation.
+- Scheduled event reminder emails for students eligible by academic year.
+  
+Architecture
+Area	Salesforce components
+Data	College__c, Club__c, Club_Member__c, College_Event__c, Student__c, Registrations__c, College_Event_Activity__c
+Student experience	Experience Cloud pages; Student_Event_Registration, Event_Progress_Activities, and Cancel_My_Registration screen flows; eventProgressCard LWC
+Progress	EventProgressController supplies event progress data to the LWC
+Registration and waitlist	RegistrationCancellationTrigger, WaitlistPromotionService, WaitlistPromotionEmailJob, and waitlist flows
+Event reminders	EventMarketingEmailScheduler selects eligible events; EventMarketingEmailBatch processes students by academic year
+Other automation	Close_Registration_at_Deadline and Update_Event_Seat_Availability flows
 
-## Architecture
-
-| Area | Salesforce components |
-| --- | --- |
-| Data | `College__c`, `Club__c`, `Club_Member__c`, `College_Event__c`, `Student__c`, `Registrations__c`, `College_Event_Activity__c` |
-| Student experience | Experience Cloud site pages, screen flows, `eventProgressCard` LWC |
-| Server-side progress | `EventProgressController` Apex class |
-| Automation | Registration, progress, cancellation, waitlist, deadline, and seat-availability flows |
-
-## Repository layout
-
-```text
+Repository layout
 force-app/main/default/
-  classes/       Apex controller and test class
-  flows/         Student and event process flows
+  classes/       Apex classes and test classes
+  flows/         Student, registration, waitlist, deadline, and seat-availability flows
   lwc/           Event progress Lightning Web Component and Jest test
   objects/       Custom objects, fields, and list views
 config/          Salesforce DX scratch-org definition
 scripts/         Example Apex and SOQL scripts
 Problem Statement.md
 Project Implementation Documentation.md
-```
+The Experience Cloud site label observed during implementation was VBIT Events, with the URL path /vbitevents/. Site publication, page assignments, external-user access, and sample records may require configuration in the target org.
 
 ## Setup and review
 
@@ -60,11 +59,11 @@ The source was retrieved from a development org. Treat it as a project implement
 
 - Never commit Salesforce credentials, tokens, `.sf`/`.sfdx` authentication data, or real student records.
 - Use synthetic student and event data in screenshots and demos; hide personal details in browser captures.
-- Review guest and authenticated external-user access before publishing. The included implementation notes record observed sharing settings and call out org-specific access decisions.
+- Review guest and authenticated external-user access before publishing. The implementation documentation records sharing settings observed during development. Verify the current organization-wide defaults, permission sets, profiles, and file access in the target org before deployment.
 
 ## Testing
 
-The repository includes an Apex test class and a Jest test for the LWC. Run the relevant Salesforce Apex and LWC tests in a configured development org before presenting or deploying changes. Test results are not claimed here.
+The repository includes Apex test classes and a Jest test for the LWC. Run the relevant tests in a configured development org before presenting or deploying changes. Test results are not claimed in this README; see the implementation documentation for the project’s recorded test results.
 
 ## License
 
